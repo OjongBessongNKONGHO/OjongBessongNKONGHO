@@ -6,7 +6,7 @@ Final-year BSc Computer Science & Engineering, DSTI Paris. Pre-admitted to MSc D
 
 Six data systems built independently this year: Kafka event streaming, Spark on AWS with Terraform, Airflow orchestration, FastAPI + Grafana observability, DuckDB analytics. 300+ tests across all repos.
 
-Open to Data Engineering, AI/ML Engineering, or Backend Engineering roles. Internship or apprenticeship from January 2027.
+Open to Data Engineering, AI/ML Engineering, or Backend Engineering roles.
 
 ---
 
@@ -51,4 +51,3 @@ Python, SQL, FastAPI, SQLAlchemy 2.0 async, Pydantic v2, fastavro, Kafka, Spark,
 
 Currently Data Engineering Intern at Boston University School of Medicine, deploying computational pathology pipelines on a Linux HPC cluster. Previously Data Analyst Intern at the same lab, processing bulk RNA-seq datasets in R. Reproducibility requirements were strict enough that cutting corners showed up immediately in the results.
 
-📍 Paris · nkongho.ojong-bessong@edu.dsti.institute · [LinkedIn](https://www.linkedin.com/in/nkongho-ojong)
