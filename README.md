@@ -1,4 +1,4 @@
-## Ojong Bessong NKONGHO
+## Ojong Bessong 
 
 Data Engineering Intern at Boston University School of Medicine. Building a digital pathology pipeline that processes 1,000+ whole-slide images across three encoder models on GPU infrastructure. 33 tests, CI on every push.
 
