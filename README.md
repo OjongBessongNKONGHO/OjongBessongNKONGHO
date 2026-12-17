@@ -28,7 +28,7 @@ BSc Computer Science & Engineering, DSTI Paris (Summa Cum Laude, December 2026).
 
 **[DuckDB Analytics](https://github.com/OjongBessongNKONGHO/duckdb-analytics)** -- 14 OLAP queries, data quality validation, Parquet export. 37 tests.
 
-**[Weather ETL Pipeline](https://github.com/OjongBessongNKONGHO/weather-etl-pipeline)** -- Hourly Airflow ETL pipeline collecting live weather data for 21 cities with a validation task between transform and load. Seven quality checks ensure bad data does not reach PostgreSQL. The foundation that feeds the Kafka, Spark, and DuckDB projects downstream. 37 tests.
+**[Weather ETL Pipeline](https://github.com/OjongBessongNKONGHO/weather-etl-pipeline)** -- Hourly Airflow ETL pipeline collecting live weather data for 21 cities with a validation task between transform and load. Seven quality checks ensure bad data does not reach PostgreSQL. The foundation that feeds the Kafka, Spark, and DuckDB projects downstream. 58 tests.
 
 ---
 
