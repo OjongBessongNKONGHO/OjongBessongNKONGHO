@@ -1,53 +1,41 @@
-## Ojong Bessong 
+## Ojong Bessong
 
-Data Engineering Intern at Boston University School of Medicine. Building a digital pathology pipeline that processes 1,000+ whole-slide images across three encoder models on GPU infrastructure. 33 tests, CI on every push.
+I design and build data-intensive systems, from real-time streaming pipelines to machine learning classifiers on medical imaging data. Strong emphasis on automated testing, reproducibility, and production-grade code.
 
-Final-year BSc Computer Science & Engineering, DSTI Paris. Pre-admitted to MSc Data Engineering for AI (March 2027).
+This year I built eight systems: two at Boston University School of Medicine applying deep learning to lung cancer whole-slide images, and six data engineering projects covering streaming, orchestration, cloud infrastructure, and observability. 300+ automated tests across all repos.
 
-Six data systems built independently this year: Kafka event streaming, Spark on AWS with Terraform, Airflow orchestration, FastAPI + Grafana observability, DuckDB analytics. 300+ tests across all repos.
-
-Open to Data Engineering, AI/ML Engineering, or Backend Engineering roles.
+BSc Computer Science & Engineering, DSTI Paris (Summa Cum Laude, December 2026). Pre-admitted to MSc Data Engineering for AI, March 2027.
 
 ---
 
-### Projects
+### Research -- Boston University School of Medicine
 
-### [WSI Processing Pipeline](https://github.com/OjongBessongNKONGHO/wsi-processing-pipeline) *(current — BU internship)*
+**[WSI Processing Pipeline](https://github.com/OjongBessongNKONGHO/wsi-processing-pipeline)** -- End-to-end pipeline for gigapixel whole-slide pathology images on a GPU HPC cluster. Tissue segmentation, artifact removal, patch extraction, and deep learning feature embedding across three foundation models (CONCH v1.5, UNI v2, TITAN). Parameter validation against an encoder registry of 45 models before any computation runs. 33 tests, CI on every push.
 
-Whole-slide pathology images are gigapixel-scale and cannot be fed directly into any model. This pipeline segments the tissue, extracts patches, and runs them through CONCH v1.5, UNI v2, and TITAN to produce feature embeddings for downstream lung cancer classification. Runs on BU's HPC cluster with SGE job submission. Config-driven so lab members edit a CSV file instead of memorizing CLI flags. Validates every parameter against an encoder registry of 33 patch encoders and 12 slide encoders before touching a GPU. 33 tests.
+**[VI-LUAD Classifier](https://github.com/OjongBessongNKONGHO/vi-luad-classifier)** -- Trained and evaluated attention-based deep learning classifiers (ABMIL) and MLP classifiers (TITAN) for lung adenocarcinoma histopathology on 562 NLST whole-slide images. 5-fold cross-validation with 5-seed ensembling (25 models per encoder per task), temperature calibration, patient-level aggregation. Best slide AUC: 0.978, best patient AUC: 0.944. External validation running on three independent cohorts.
 
-### [VI-LUAD Classifier](https://github.com/OjongBessongNKONGHO/vi-luad-classifier) *(current — BU internship)*
+*Previously Data Analyst at BU (Summer 2025), processing bulk RNA-seq genomic datasets in R on the same HPC cluster.*
 
-Downstream model for the WSI pipeline. Graph Perceiver network that takes CONCH patch embeddings, builds spatial graphs, and classifies lung adenocarcinoma slides for visceral pleural invasion. Patient-stratified 5-fold cross-validation with seed ensembling, temperature calibration, and early stopping. Currently running positive control experiments on BU's HPC cluster.
+### Data Engineering Projects
 
+**[Spark Streaming Pipeline](https://github.com/OjongBessongNKONGHO/spark-streaming-pipeline)** -- Kafka, Spark Structured Streaming, Delta Lake on S3, dbt transformations, Airflow orchestration, Terraform provisioning. 56 tests.
 
-### [Spark Streaming Pipeline](https://github.com/OjongBessongNKONGHO/spark-streaming-pipeline)
+**[Kafka Streaming Pipeline](https://github.com/OjongBessongNKONGHO/kafka-streaming-pipeline)** -- Real-time pipeline for 21 cities across 6 continents. Avro schema contracts, dead letter queue, data contract validation. 93 tests.
 
-Kafka into Spark Structured Streaming into Delta Lake on S3, dbt transformations on top, Airflow orchestrating, Terraform provisioning the AWS infrastructure. Batch analysis runs in its own Docker container, not inside the Airflow scheduler process, so a broken dependency cannot take down the orchestrator. Local development runs entirely against MinIO so the full pipeline works without real AWS credentials. Includes a Delta Lake maintenance job that compacts small files produced by streaming micro-batches and physically removes orphaned data files. Five production incidents documented in the README. 56 tests.
+**[Weather API](https://github.com/OjongBessongNKONGHO/weather-api)** -- FastAPI, PostgreSQL, async SQLAlchemy 2.0, Prometheus + Grafana monitoring. [Live](https://weather-api-rvit.onrender.com/docs). 41 tests.
 
-### [Kafka Streaming Pipeline](https://github.com/OjongBessongNKONGHO/kafka-streaming-pipeline)
+**[AWS Data Platform](https://github.com/OjongBessongNKONGHO/aws-data-platform)** -- 44 resources across 5 Terraform modules. VPC, RDS, encrypted S3, CloudWatch alerting. 16 tests.
 
-Real-time pipeline for 21 cities across 6 continents. Dead letter queue with a standalone reprocessing script and a monitoring script that reports message counts, error breakdowns and oldest unresolved message age. Avro schemas with BACKWARD compatibility enforced via Confluent Schema Registry. The registry rejects breaking type changes before they reach consumers. Confluent wire format serializer with schema ID caching so the registry is only contacted once per process. Data contract layer validates business rules at the pipeline entry point: temperature within earthly range, humidity as a percentage, timestamps not in the future. 93 tests.
-
-### [Weather API](https://github.com/OjongBessongNKONGHO/weather-api)
-
-Live: https://weather-api-rvit.onrender.com/docs — authenticate with the API key in the README and call it.
-
-FastAPI service on PostgreSQL, authenticated and rate-limited. Full async SQLAlchemy 2.0 migration with psycopg3, which surfaced a production crash from a pool misconfiguration and a separate CI failure from SQLite rejecting pool arguments it does not support. Both fixed. Instrumented with Prometheus and Grafana using a custom ASGI middleware that records request duration by route template rather than raw path. The distinction matters: raw paths create one time series per city name, per typo, per scanner probe. Alembic migrations, structured logging, database latency on the health endpoint. 41 tests.
-
-### [AWS Data Platform](https://github.com/OjongBessongNKONGHO/aws-data-platform)
-
-44 AWS resources across five independent Terraform modules: networking, compute, storage, database, monitoring. VPC with public and private subnets, RDS PostgreSQL in the private subnet, AES256-encrypted S3 data lake, CloudWatch alarms wired to SNS. S3 VPC Gateway Endpoint with a policy restricting access to the data lake bucket only. Without that restriction, the endpoint allows traffic to any S3 bucket in any account, which is a data exfiltration path. A boto3 script verifies teardown is actually complete by querying AWS by resource tag after terraform destroy, since a destroy can report success while a resource silently fails to delete. 16 tests.
-
-### [DuckDB Analytics](https://github.com/OjongBessongNKONGHO/duckdb-analytics)
-
-14 OLAP queries covering anomaly detection, temperature-humidity correlation, hourly patterns, data freshness monitoring and month-over-month trend analysis. Eight data quality checks run before any query executes. Parquet export with Snappy compression via PyArrow, Click CLI, APScheduler for hourly runs. 37 tests.
+**[DuckDB Analytics](https://github.com/OjongBessongNKONGHO/duckdb-analytics)** -- 14 OLAP queries, data quality validation, Parquet export. 37 tests.
 
 ---
 
 ### Stack
 
-Python, SQL, FastAPI, SQLAlchemy 2.0 async, Pydantic v2, fastavro, Kafka, Spark, Airflow, dbt, Delta Lake, DuckDB, Prometheus, Grafana, AWS, Terraform, Docker, GitHub Actions, PostgreSQL, psycopg3, PyTorch, PyG, SGE, HPC, TRIDENT, Patho-Bench
+**ML/AI:** PyTorch, ABMIL, foundation model embeddings (CONCH, UNI, TITAN), cross-validation, model calibration, ensemble inference
 
-Currently Data Engineering Intern at Boston University School of Medicine, deploying computational pathology pipelines on a Linux HPC cluster. Previously Data Analyst Intern at the same lab, processing bulk RNA-seq datasets in R. Reproducibility requirements were strict enough that cutting corners showed up immediately in the results.
+**Data Engineering:** Kafka, Spark, Airflow, dbt, Delta Lake, DuckDB, PostgreSQL, FastAPI, SQLAlchemy
 
+**Infrastructure:** AWS, Terraform, Docker, SGE/HPC, GitHub Actions CI, Prometheus, Grafana
+
+**Certifications:** Azure Fundamentals (AZ-900) | AWS Academy Data Engineering
