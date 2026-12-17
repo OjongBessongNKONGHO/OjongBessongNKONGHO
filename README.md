@@ -38,4 +38,4 @@ BSc Computer Science & Engineering, DSTI Paris (Summa Cum Laude, December 2026).
 
 **Infrastructure:** AWS, Terraform, Docker, SGE/HPC, GitHub Actions CI, Prometheus, Grafana
 
-**Certifications:** Azure Fundamentals (AZ-900) | AWS Academy Data Engineering
+**Certifications:** [Azure Fundamentals AZ-900](https://learn.microsoft.com/en-us/users/me/credentials) | [AWS Certified Cloud Practitioner](https://www.credly.com/badges/a82a5fc0-f89a-496c-b83a-f5ebeb532a5f) | AWS Academy Data Engineering | [Microsoft Office Specialist MO-200](https://www.credly.com/badges/b9476cb0-73d9-42b7-8a35-e5769e392052)
